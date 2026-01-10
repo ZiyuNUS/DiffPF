@@ -1,0 +1,49 @@
+project_name: nav03 #
+run_name: nav03 #
+
+use_wandb: true #
+train: true #
+#load_run: nav03/new_step2
+training_setting: "step1" #
+gpu_ids: [0] #
+seed: 0 #
+
+datasets: #
+  name: 'nav03'
+  train_data_folder: processed_data/nav03_train #
+  train: DiffPF_train/data/data_splits/nav03/train/ #
+  test_data_folder: processed_data/nav03_test #
+  test: DiffPF_train/data/data_splits/nav03/test/ #
+  end_slack: 0 #
+  record_spacing : 1 #
+image_size: [24, 24] #
+len_traj_pred: 4 #
+context_type: temporal #
+context_size: 1 #
+normalize: True #
+
+batch_size: 100 #
+eval_batch_size: 100 #
+num_workers: 1 #
+
+vision_encoder: diffpf #
+encoding_size: 128 #
+prediction_size: 3 #
+particle_number: 20
+down_dims: [64, 128, 256] #
+cond_predict_scale: False #
+
+num_diffusion_iters: 10 #
+
+lr: 1e-4 #
+optimizer: adamw #
+
+scheduler: "cosine" #
+epochs: 1000 #
+warmup: True #
+warmup_epochs: 4 #
+
+print_log_freq: 1 #
+wandb_log_freq: 2
+eval_fraction: 1 #
+eval_freq: 2 #

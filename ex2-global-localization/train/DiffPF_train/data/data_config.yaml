@@ -1,0 +1,15 @@
+# global params for diffusion model
+# normalized min and max
+# data specific params
+nav01:
+  state_stats:
+    max: [ 1000, 500, 3.1416]
+    min: [ 0, 0, -3.1416 ]
+nav02:
+  state_stats:
+    max: [ 1500, 900, 3.1416 ]
+    min: [ 0, 0, -3.1416 ]
+nav03:
+  state_stats:
+    max: [ 2000, 1300, 3.1416 ]
+    min: [ 0, 0, -3.1416 ]
